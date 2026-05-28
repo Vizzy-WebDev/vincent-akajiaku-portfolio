@@ -507,10 +507,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
 }
 
 /* ── About Hero ── */
-.about-hero {
-  padding: var(--space-16) 0 var(--space-24);
-}
-
 .about-hero-inner {
   display: grid;
   grid-template-columns: 55fr 45fr;
@@ -1243,38 +1239,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
   gap: var(--space-4);
   flex-wrap: wrap;
 }
-
-/* ============================================================
-   ABOUT PAGE
-   ============================================================ */
-.about-bio { padding: var(--sec-pad) 0; }
-.about-bio-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: start; }
-.about-bio-text h2 { margin-bottom: 24px; }
-.about-bio-text p  { margin-bottom: 20px; font-size: 0.97rem; line-height: 1.85; }
-
-.about-avatar-box {
-  width: 100%; aspect-ratio: 1;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #0a1628, #0c2040, #07141e);
-  border: 1px solid var(--border-2);
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-  margin-bottom: 24px;
-}
-.about-avatar-box::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 30% 30%, rgba(0,229,255,0.1), transparent 65%);
-}
-.about-avatar-initial {
-  font-family: var(--font-head);
-  font-size: 6rem;
-  font-weight: 800;
-  color: rgba(0,229,255,0.2);
-  position: relative; z-index: 1;
-}
-
-.about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
 
 /* ── Why Grid (About Page) ── */
 .why-grid {
