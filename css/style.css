@@ -629,35 +629,51 @@ p  { color: var(--text-dim); line-height: 1.75; }
 #heroScroll { opacity: 0; }
 .hero-rule { transform: scaleX(0); transform-origin: left; }
 
-/* ============================================================
-   TRUST STRIP
-   ============================================================ */
+/* ── Trust Strip ── */
 .trust-strip {
-  padding: 18px 0;
-  background: var(--bg-2);
+  width: 100%;
+  overflow: hidden;
+  padding: var(--space-6) 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
+  background: var(--bg-2);
+  margin: var(--space-16) 0;
 }
+
 .trust-track {
   display: flex;
   width: max-content;
   animation: marquee 28s linear infinite;
 }
-.trust-track-inner { display: flex; align-items: center; flex-shrink: 0; }
-.trust-item {
-  display: inline-flex;
+
+.trust-track-inner {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 36px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
+  gap: var(--space-16);
+  padding-right: var(--space-16);
   white-space: nowrap;
 }
-.trust-item .t-icon { color: var(--accent); font-size: 0.9rem; }
-.trust-sep { color: var(--border-2); font-size: 1.1rem; flex-shrink: 0; }
+
+.trust-item {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.trust-item:hover { color: var(--accent); }
+
+.trust-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
