@@ -7,16 +7,6 @@
 /* Display type */
 .display { font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 700; }
 
-/* Section label */
-.section-label {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 /* ============================================================
    CSS VARIABLES
    ============================================================ */
@@ -99,9 +89,10 @@ p  { color: var(--text-dim); line-height: 1.75; }
    ============================================================ */
 .section-label {
   display: inline-block;
-  font-size: 0.68rem;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent);
   padding: 4px 12px;
