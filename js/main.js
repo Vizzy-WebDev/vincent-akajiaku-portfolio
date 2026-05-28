@@ -26,12 +26,20 @@ function initNavbar() {
     overlay = document.createElement('div');
     overlay.className = 'nav-overlay';
     const cloned = navLinks.cloneNode(true);
+    cloned.removeAttribute('id');
     overlay.appendChild(cloned);
     document.body.appendChild(overlay);
   }
 
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-controls', 'navOverlay');
+  overlay.id = 'navOverlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-label', 'Navigation menu');
+
   navToggle.addEventListener('click', () => {
     const isOpen = overlay.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.style.overflow = isOpen ? 'hidden' : '';
     const lines = navToggle.querySelectorAll('.hamburger-line');
     if (isOpen) {
@@ -40,6 +48,18 @@ function initNavbar() {
       lines[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
     } else {
       lines.forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.focus();
+      navToggle.querySelectorAll('.hamburger-line').forEach(l => {
+        l.style.transform = ''; l.style.opacity = '';
+      });
     }
   });
 

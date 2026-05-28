@@ -297,7 +297,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
 .nav-link:hover { color: var(--text); }
 .nav-link:hover::after,
 .nav-link.active::after { width: 100%; }
-.nav-link.active { color: var(--text); }
+.nav-link.active { color: var(--accent); }
 
 .nav-right {
   display: flex;
@@ -366,7 +366,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
 
 .nav-overlay.open {
   opacity: 1;
-  pointer-events: all;
+  pointer-events: auto;
 }
 
 .nav-overlay .nav-link {
@@ -375,6 +375,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
   font-size: 2rem;
   color: var(--text);
 }
+.nav-overlay .nav-link:hover { color: var(--accent); }
 
 /* ============================================================
    FOOTER
@@ -454,7 +455,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
   pointer-events: none;
   box-shadow: 0 4px 16px rgba(0,229,255,0.3);
 }
-.scroll-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.scroll-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .scroll-top:hover   { background: #fff; transform: translateY(-2px); }
 
 /* ============================================================
