@@ -1433,6 +1433,7 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 
 .cursor-ring.view-mode {
   width: 72px; height: 72px;
+  opacity: 1;
   background: var(--accent);
   mix-blend-mode: difference;
 }
