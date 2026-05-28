@@ -2,41 +2,53 @@
    VINCENT AKAJIAKU PORTFOLIO — main.js
    ============================================================ */
 
-/* Active nav link */
-function setActiveNav() {
-  const path = window.location.pathname;
-  const filename = path.split('/').pop() || 'index.html';
+/* Navbar: scroll state, active link, mobile overlay */
+function initNavbar() {
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
 
-  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
-    const href = link.getAttribute('href');
-    const isHome = (filename === 'index.html' || filename === '') && (href === 'index.html' || href === './index.html');
-    const isMatch = href === filename;
-    if (isHome || isMatch) link.classList.add('active');
+  // Scrolled state
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  // Active link
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPath) link.classList.add('active');
   });
-}
 
-/* Navbar scroll */
-function initNavScroll() {
-  const nav = document.querySelector('.navbar');
-  if (!nav) return;
-  const update = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
+  // Mobile toggle
+  if (!navToggle) return;
+  let overlay = document.querySelector('.nav-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.className = 'nav-overlay';
+    const cloned = navLinks.cloneNode(true);
+    overlay.appendChild(cloned);
+    document.body.appendChild(overlay);
+  }
 
-/* Mobile nav */
-function initMobileNav() {
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  const mobileClose = document.getElementById('mobileClose');
-  if (!hamburger || !mobileNav) return;
+  navToggle.addEventListener('click', () => {
+    const isOpen = overlay.classList.toggle('open');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    const lines = navToggle.querySelectorAll('.hamburger-line');
+    if (isOpen) {
+      lines[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+      lines[1].style.opacity = '0';
+      lines[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+    } else {
+      lines.forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
+    }
+  });
 
-  const open  = () => { hamburger.classList.add('open'); mobileNav.classList.add('open'); document.body.style.overflow = 'hidden'; };
-  const close = () => { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); document.body.style.overflow = ''; };
-
-  hamburger.addEventListener('click', open);
-  if (mobileClose) mobileClose.addEventListener('click', close);
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  overlay.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
 }
 
 /* Scroll-to-top */
@@ -128,9 +140,7 @@ function setFooterYear() {
 
 /* Boot */
 document.addEventListener('DOMContentLoaded', () => {
-  setActiveNav();
-  initNavScroll();
-  initMobileNav();
+  initNavbar();
   initScrollTop();
   initFadeIn();
   initFilter();
