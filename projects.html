@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Vincent Akajiaku</title>
+  <meta name="description" content="Portfolio of web development projects by Vincent Akajiaku.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">VA<span>.</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Navigation menu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="page-header-bg"></div>
+      <div class="container">
+        <span class="section-label">Portfolio</span>
+        <h1>My <span class="accent">Work</span></h1>
+        <p>A collection of projects spanning web development, WordPress, and automation — built to solve real problems.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS GRID -->
+    <section class="projects-page section">
+      <div class="container">
+
+        <!-- Filter Bar -->
+        <div class="filter-bar fade-in">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web-dev">Web Dev</button>
+          <button class="filter-btn" data-filter="wordpress">WordPress</button>
+          <button class="filter-btn" data-filter="web-apps">Web Apps</button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="projects-full-grid">
+
+          <!-- Card 1 -->
+          <div class="project-card fade-in delay-1" data-cat="web-dev">
+            <div class="project-thumb">
+              <span class="project-thumb-label">E-Commerce</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">MongoDB</span>
+                <span class="project-tag">Stripe</span>
+              </div>
+              <h3>E-Commerce Platform</h3>
+              <p>Full-stack e-commerce solution with product management, cart, payment processing, and an admin dashboard.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="project-card fade-in delay-2" data-cat="wordpress">
+            <div class="project-thumb">
+              <span class="project-thumb-label">WordPress</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">WordPress</span>
+                <span class="project-tag">Elementor</span>
+                <span class="project-tag">WooCommerce</span>
+              </div>
+              <h3>Corporate Business Site</h3>
+              <p>Multi-page WordPress site for a professional services firm with booking, blog, and portfolio sections.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="project-card fade-in delay-3" data-cat="web-apps">
+            <div class="project-thumb">
+              <span class="project-thumb-label">CRM App</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">REST API</span>
+                <span class="project-tag">PostgreSQL</span>
+              </div>
+              <h3>Client CRM Dashboard</h3>
+              <p>Custom CRM with client tracking, invoicing, pipeline management, and automated follow-up reminders.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="project-card fade-in delay-1" data-cat="web-dev">
+            <div class="project-thumb">
+              <span class="project-thumb-label">Landing Page</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+              <h3>Restaurant Landing Page</h3>
+              <p>Modern, mobile-first landing page for a local restaurant with online reservation form and gallery.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="project-card fade-in delay-2" data-cat="web-apps">
+            <div class="project-thumb">
+              <span class="project-thumb-label">Automation</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">Webhooks</span>
+                <span class="project-tag">Zapier API</span>
+              </div>
+              <h3>Workflow Automation System</h3>
+              <p>End-to-end automation for lead capture, qualification, CRM sync, and Slack/email notifications.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="project-card fade-in delay-3" data-cat="wordpress">
+            <div class="project-thumb">
+              <span class="project-thumb-label">WordPress</span>
+              <div class="project-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">WordPress</span>
+                <span class="project-tag">Custom Theme</span>
+                <span class="project-tag">Calendly</span>
+              </div>
+              <h3>Personal Coaching Site</h3>
+              <p>Personal branding site for a life coach with course listings, testimonials, and booking integration.</p>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="fade-in">
+          <span class="section-label">Hire Me</span>
+          <h2>Have a Project in <span class="accent">Mind?</span></h2>
+          <p>Let's discuss how I can help you build something remarkable.</p>
+          <a href="contact.html" class="btn btn-primary">Start a Project &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand fade-in">
+          <div class="footer-logo">VA<span>.</span></div>
+          <p class="footer-tagline">Web Developer &amp; Digital Growth Strategist helping businesses thrive online.</p>
+          <p class="footer-copy">&copy; <span id="fyear"></span> Vincent Akajiaku.<br>All rights reserved.</p>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Pages</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Services</h3>
+            <ul>
+              <li><a href="services.html">Custom Websites</a></li>
+              <li><a href="services.html">WordPress Dev</a></li>
+              <li><a href="services.html">Web Apps</a></li>
+              <li><a href="services.html">Copywriting</a></li>
+              <li><a href="services.html">Slide Decks</a></li>
+            </ul>
+          </div>
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Connect</h3>
+            <ul>
+              <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+              <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+              <li><a href="#"><i class="fab fa-x-twitter"></i> Twitter / X</a></li>
+              <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+              <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+  <script src="js/main.js"></script>
+</body>
+</html>

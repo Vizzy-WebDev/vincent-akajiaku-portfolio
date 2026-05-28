@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Vincent Akajiaku</title>
+  <meta name="description" content="Get in touch with Vincent Akajiaku to discuss your next web project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">VA<span>.</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Navigation menu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="page-header-bg"></div>
+      <div class="container">
+        <span class="section-label">Get In Touch</span>
+        <h1>Let's Work <span class="accent">Together</span></h1>
+        <p>Have a project in mind? Let's talk. I respond to all messages within 24 hours.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-page section">
+      <div class="container">
+        <div class="contact-inner">
+
+          <!-- Left: Info -->
+          <div class="contact-info fade-in">
+            <h3 class="contact-info-title">Contact Information</h3>
+            <p class="contact-info-desc">
+              Whether you have a question about my services, want to discuss a project,
+              or just want to say hello — my inbox is always open.
+            </p>
+
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+              <div class="ci-text">
+                <span class="ci-label">Email</span>
+                <a href="mailto:vizzyexchange4141@gmail.com" class="ci-value">vizzyexchange4141@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fab fa-linkedin-in"></i></div>
+              <div class="ci-text">
+                <span class="ci-label">LinkedIn</span>
+                <a href="#" class="ci-value">linkedin.com/in/vincentakajiaku</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-circle-dot"></i></div>
+              <div class="ci-text">
+                <span class="ci-label">Availability</span>
+                <span class="ci-value" style="color: var(--success);">&#9679; Currently available for new projects</span>
+              </div>
+            </div>
+
+            <h4 style="font-size:0.85rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px; margin-top: 8px;">Follow Me</h4>
+            <div class="contact-social">
+              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="contact-form-card fade-in delay-2">
+            <h3>Send Me a Message</h3>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Your Name</label>
+                  <input type="text" id="name" class="form-control" placeholder="John Doe" autocomplete="name">
+                  <span class="form-error" id="nameError">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address</label>
+                  <input type="email" id="email" class="form-control" placeholder="john@example.com" autocomplete="email">
+                  <span class="form-error" id="emailError">Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">What Can I Help With?</label>
+                <select id="subject" class="form-control">
+                  <option value="" disabled selected>Select a service...</option>
+                  <option value="website">Custom Website</option>
+                  <option value="wordpress">WordPress Site</option>
+                  <option value="webapp">Web App</option>
+                  <option value="copywriting">Copywriting</option>
+                  <option value="automation">Workflow Automation</option>
+                  <option value="chatbot">Chatbot Setup</option>
+                  <option value="resume">Resume / LinkedIn</option>
+                  <option value="slides">Slide Deck Design</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+                <span class="form-error" id="subjectError">Please select a subject.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Your Message</label>
+                <textarea id="message" class="form-control" placeholder="Tell me a bit about your project, goals, or timeline..."></textarea>
+                <span class="form-error" id="messageError">Please write at least 20 characters.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                Send Message &rarr;
+              </button>
+            </form>
+
+            <!-- Success state -->
+            <div class="form-success" id="formSuccess">
+              <span class="form-success-icon">✅</span>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand fade-in">
+          <div class="footer-logo">VA<span>.</span></div>
+          <p class="footer-tagline">Web Developer &amp; Digital Growth Strategist helping businesses thrive online.</p>
+          <p class="footer-copy">&copy; <span id="fyear"></span> Vincent Akajiaku.<br>All rights reserved.</p>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Pages</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Services</h3>
+            <ul>
+              <li><a href="services.html">Custom Websites</a></li>
+              <li><a href="services.html">WordPress Dev</a></li>
+              <li><a href="services.html">Web Apps</a></li>
+              <li><a href="services.html">Copywriting</a></li>
+              <li><a href="services.html">Slide Decks</a></li>
+            </ul>
+          </div>
+          <div class="footer-col fade-in">
+            <h3 class="footer-col-label">Connect</h3>
+            <ul>
+              <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+              <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+              <li><a href="#"><i class="fab fa-x-twitter"></i> Twitter / X</a></li>
+              <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+              <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+  <script src="js/main.js"></script>
+</body>
+</html>
