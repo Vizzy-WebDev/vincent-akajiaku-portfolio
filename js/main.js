@@ -347,13 +347,18 @@ function initCursor() {
 
   function lerp(a, b, t) { return a + (b - a) * t; }
 
+  let cursorRafId;
   function animateCursor() {
     ringX = lerp(ringX, mouseX, 0.12);
     ringY = lerp(ringY, mouseY, 0.12);
     ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-    requestAnimationFrame(animateCursor);
+    cursorRafId = requestAnimationFrame(animateCursor);
   }
   animateCursor();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(cursorRafId);
+    else animateCursor();
+  });
 
   // Hover states
   document.querySelectorAll('a, button, .btn').forEach(el => {
