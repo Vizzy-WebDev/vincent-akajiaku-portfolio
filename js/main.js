@@ -179,6 +179,102 @@ function setFooterYear() {
   if (el) el.textContent = new Date().getFullYear();
 }
 
+/* Three.js hero particle system */
+function initHeroParticles() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const COUNT = 1200;
+  const positions = new Float32Array(COUNT * 3);
+  const colors = new Float32Array(COUNT * 3);
+  const cyanColor = new THREE.Color('#00e5ff');
+  const violetColor = new THREE.Color('#7c3aed');
+
+  for (let i = 0; i < COUNT; i++) {
+    positions[i * 3]     = (Math.random() - 0.5) * 10;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+    const color = Math.random() > 0.3 ? cyanColor : violetColor;
+    colors[i * 3]     = color.r;
+    colors[i * 3 + 1] = color.g;
+    colors[i * 3 + 2] = color.b;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.04,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.8,
+    sizeAttenuation: true
+  });
+
+  const particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+
+  const mouse = { x: 0, y: 0 };
+  window.addEventListener('mousemove', e => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const ratio = Math.min(window.scrollY / hero.offsetHeight, 1);
+    mat.opacity = 0.8 * (1 - ratio);
+  }, { passive: true });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let frame;
+  function animate() {
+    frame = requestAnimationFrame(animate);
+    if (!prefersReduced) {
+      particles.rotation.y += 0.0003;
+      const pos = geo.attributes.position;
+      for (let i = 0; i < COUNT; i++) {
+        pos.array[i * 3 + 1] += 0.001;
+        if (pos.array[i * 3 + 1] > 5) pos.array[i * 3 + 1] = -5;
+        const dx = pos.array[i * 3] - mouse.x * 5;
+        const dy = pos.array[i * 3 + 1] - mouse.y * 5;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 1.2) {
+          pos.array[i * 3]     += (dx / dist) * 0.005;
+          pos.array[i * 3 + 1] += (dy / dist) * 0.005;
+        }
+      }
+      pos.needsUpdate = true;
+    }
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(frame);
+    else animate();
+  });
+}
+
 /* Boot */
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
@@ -188,4 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initForm();
   setFooterYear();
   initDragScroll();
+  if (typeof THREE !== 'undefined') {
+    initHeroParticles();
+  } else {
+    window.addEventListener('load', initHeroParticles);
+  }
 });
