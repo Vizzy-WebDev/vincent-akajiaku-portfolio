@@ -148,7 +148,7 @@ function initScrollAnimations() {
 /* Projects filter */
 function initFilter() {
   const btns  = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.project-card[data-cat]');
+  const cards = document.querySelectorAll('[data-cat]');
   if (!btns.length) return;
 
   btns.forEach(btn => {
