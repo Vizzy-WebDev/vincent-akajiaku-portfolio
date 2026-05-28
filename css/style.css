@@ -34,6 +34,21 @@
   --space-16: 4rem;
   --space-24: 6rem;
   --space-32: 8rem;
+
+  /* ── Legacy aliases (referenced by existing rules) ── */
+  --radius:       12px;
+  --radius-sm:    6px;
+  --radius-lg:    20px;
+  --radius-pill:  999px;
+  --transition:   0.3s ease;
+  --font-head:    'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --max-w:        1280px;
+  --sec-pad:      5rem;
+  --accent-border: rgba(0, 229, 255, 0.3);
+  --border-2:     #2a3a4a;
+  --bg-3:         #141c28;
+  --danger:       #ff4444;
 }
 
 /* ============================================================
