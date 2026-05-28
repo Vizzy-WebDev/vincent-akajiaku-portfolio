@@ -372,6 +372,35 @@ function initCursor() {
   });
 }
 
+/* ── Page Transitions ── */
+function initPageTransitions() {
+  if (typeof gsap === 'undefined') return;
+  const overlay = document.getElementById('pageTransition');
+  if (!overlay) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.page-link').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto') || prefersReduced) return;
+      e.preventDefault();
+
+      gsap.fromTo(overlay,
+        { y: '100%', pointerEvents: 'all' },
+        {
+          y: '0%', duration: 0.4, ease: 'power3.inOut',
+          onComplete: () => { window.location.href = href; }
+        }
+      );
+    });
+  });
+
+  // On page load, slide overlay out upward
+  gsap.set(overlay, { y: '0%', pointerEvents: 'none' });
+  gsap.to(overlay, { y: '-100%', duration: 0.4, ease: 'power3.inOut', delay: 0.1 });
+}
+
 /* Boot */
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
@@ -389,8 +418,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof gsap !== 'undefined') {
     initHeroAnimation();
     initScrollAnimations();
+    initPageTransitions();
   } else {
     window.addEventListener('load', initHeroAnimation);
     window.addEventListener('load', initScrollAnimations);
+    window.addEventListener('load', initPageTransitions);
   }
 });

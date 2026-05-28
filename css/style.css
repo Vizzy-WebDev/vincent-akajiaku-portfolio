@@ -1295,6 +1295,16 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 
 .form-success { text-align: center; padding: 48px 24px; display: none; }
 .form-success.show { display: block; }
+
+/* ── Page Transitions ── */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--accent);
+  z-index: 9998;
+  transform: translateY(100%);
+  pointer-events: none;
+}
 .form-success-icon { font-size: 3rem; display: block; margin-bottom: 18px; }
 .form-success h3 { color: var(--text); margin-bottom: 8px; }
 .form-success p  { font-size: 0.9rem; color: var(--text-muted); }
