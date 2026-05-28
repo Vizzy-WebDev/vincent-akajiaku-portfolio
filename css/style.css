@@ -1699,7 +1699,8 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 .contact-form-card .form-group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
 }
 
 .contact-form-card .form-label {
