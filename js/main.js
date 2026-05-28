@@ -334,9 +334,10 @@ function initCursor() {
   const ring = document.getElementById('cursorRing');
   if (!dot || !ring) return;
   if (window.matchMedia('(hover: none)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
+  let mouseX = -200, mouseY = -200;
+  let ringX = -200, ringY = -200;
 
   document.addEventListener('mousemove', e => {
     mouseX = e.clientX;
@@ -356,7 +357,9 @@ function initCursor() {
 
   // Hover states
   document.querySelectorAll('a, button, .btn').forEach(el => {
-    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseenter', () => {
+      if (!ring.classList.contains('view-mode')) ring.classList.add('hovered');
+    });
     el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
   });
 

@@ -1420,6 +1420,10 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   transition: width 0.25s ease, height 0.25s ease, opacity 0.25s, background 0.25s;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  html, a, button, .btn { cursor: none !important; }
+}
+
 .cursor-ring.hovered {
   width: 56px; height: 56px;
   opacity: 0.9;
