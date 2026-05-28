@@ -899,7 +899,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
 }
 
 .projects-scroll-container::-webkit-scrollbar { display: none; }
-.projects-scroll-container:active { cursor: grabbing; }
+.projects-scroll-container:active { cursor: grabbing; user-select: none; }
 
 .projects-scroll-track {
   display: flex;
