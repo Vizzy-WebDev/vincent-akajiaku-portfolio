@@ -329,6 +329,46 @@ function initHeroParticles() {
   });
 }
 
+function initCursor() {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  if (!dot || !ring) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+  }, { passive: true });
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function animateCursor() {
+    ringX = lerp(ringX, mouseX, 0.12);
+    ringY = lerp(ringY, mouseY, 0.12);
+    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Hover states
+  document.querySelectorAll('a, button, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+
+  document.querySelectorAll('.project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.classList.remove('hovered');
+      ring.classList.add('view-mode');
+    });
+    el.addEventListener('mouseleave', () => ring.classList.remove('view-mode'));
+  });
+}
+
 /* Boot */
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
@@ -337,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initForm();
   setFooterYear();
   initDragScroll();
+  initCursor();
   if (typeof THREE !== 'undefined') {
     initHeroParticles();
   } else {
