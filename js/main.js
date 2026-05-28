@@ -191,9 +191,19 @@ function initForm() {
     });
 
     if (ok) {
-      form.style.display = 'none';
-      const success = document.getElementById('formSuccess');
-      if (success) success.classList.add('show');
+      const submitBtn = form.querySelector('[type="submit"]');
+      if (submitBtn) {
+        submitBtn.textContent = 'Sending…';
+        submitBtn.disabled = true;
+      }
+      setTimeout(() => {
+        if (submitBtn) submitBtn.textContent = 'Sent ✓';
+        setTimeout(() => {
+          form.style.display = 'none';
+          const success = document.getElementById('formSuccess');
+          if (success) success.classList.add('show');
+        }, 500);
+      }, 900);
     }
   });
 

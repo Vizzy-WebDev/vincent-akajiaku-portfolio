@@ -1649,6 +1649,99 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 .form-success h3 { color: var(--text); margin-bottom: 8px; }
 .form-success p  { font-size: 0.9rem; color: var(--text-muted); }
 
+/* ── Contact Form Elevation ── */
+.contact-form-card .form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: var(--space-3) 0;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form-card .form-control::placeholder { color: var(--text-muted); }
+
+.contact-form-card .form-control:focus {
+  border-bottom-color: var(--accent-2);
+  box-shadow: 0 2px 0 rgba(124, 58, 237, 0.35);
+}
+
+.contact-form-card .form-control.invalid {
+  border-bottom-color: var(--danger);
+  box-shadow: 0 2px 0 rgba(255, 68, 68, 0.35);
+}
+
+.contact-form-card select.form-control {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  padding-right: var(--space-8);
+}
+
+.contact-form-card select.form-control option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.contact-form-card textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-form-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact-form-card .form-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Submit button states */
+.contact-form-card .btn-submit {
+  width: 100%;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.contact-form-card .btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Contact Info Helpers ── */
+.contact-social-heading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.ci-value-success {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--success);
+}
+
 /* ============================================================
    FADE-IN ANIMATIONS (scroll-triggered)
    ============================================================ */
