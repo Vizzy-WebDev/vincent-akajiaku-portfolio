@@ -1480,6 +1480,95 @@ p  { color: var(--text-dim); line-height: 1.75; }
 .svc-full-content h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 10px; }
 .svc-full-content p  { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 18px; }
 
+/* ── Services Bento Grid ── */
+.svc-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.svc-bento-card {
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--bg-card), rgba(0,229,255,0.02));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+
+.svc-bento-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 229, 255, 0.08);
+}
+
+.svc-bento-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.svc-bento-card .bento-icon { flex-shrink: 0; }
+
+.svc-bento-card:hover .bento-icon {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.svc-bento-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+  flex: 1;
+  line-height: 1.3;
+}
+
+.svc-bento-card .bento-arrow {
+  font-size: 1rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.svc-bento-card:hover .bento-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.svc-bento-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease;
+}
+
+.svc-bento-cta {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  align-self: flex-start;
+}
+
+.svc-bento-card:hover .svc-bento-desc {
+  max-height: 160px;
+  opacity: 1;
+}
+
+.svc-bento-card:hover .svc-bento-cta {
+  opacity: 1;
+}
+
 /* ============================================================
    CONTACT PAGE
    ============================================================ */
@@ -1675,6 +1764,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .form-row             { grid-template-columns: 1fr; }
   .contact-form-card    { padding: 24px; }
   .svc-full-card        { flex-direction: column; gap: 14px; }
+  .svc-bento-grid { grid-template-columns: 1fr; }
+  .svc-bento-desc { max-height: none; opacity: 1; }
+  .svc-bento-cta { opacity: 1; }
   .about-preview-stats  { grid-template-columns: 1fr 1fr; }
   .about-stats          { grid-template-columns: repeat(3,1fr); }
   .scroll-top           { bottom: 20px; right: 20px; }
