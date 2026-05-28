@@ -152,6 +152,27 @@ function initForm() {
   });
 }
 
+/* Drag-to-scroll for horizontal project strip */
+function initDragScroll() {
+  const sliders = document.querySelectorAll('.projects-scroll-container');
+  sliders.forEach(slider => {
+    let isDown = false, startX, scrollLeft;
+    slider.addEventListener('mousedown', e => {
+      isDown = true;
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+    slider.addEventListener('mouseleave', () => { isDown = false; });
+    slider.addEventListener('mouseup', () => { isDown = false; });
+    slider.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      slider.scrollLeft = scrollLeft - (x - startX) * 1.5;
+    });
+  });
+}
+
 /* Footer year */
 function setFooterYear() {
   const el = document.getElementById('fyear');
@@ -166,4 +187,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initFilter();
   initForm();
   setFooterYear();
+  initDragScroll();
 });
