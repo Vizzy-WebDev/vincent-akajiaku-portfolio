@@ -820,6 +820,7 @@ p  { color: var(--text-dim); line-height: 1.75; }
 .bento-card:hover .bento-icon {
   background: var(--accent-glow);
   color: var(--accent);
+  border-color: rgba(0, 229, 255, 0.3);
 }
 
 .bento-wide { grid-column: span 2; }
@@ -1290,6 +1291,7 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .about-bio-inner      { grid-template-columns: 1fr; gap: 40px; }
   .bento-grid { grid-template-columns: 1fr; }
   .bento-wide { grid-column: span 1; }
+  .bento-tall { grid-row: span 1; }
   .services-full-grid   { grid-template-columns: 1fr; }
   .projects-full-grid   { grid-template-columns: 1fr; }
   .why-grid             { grid-template-columns: 1fr; }
