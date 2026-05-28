@@ -57,63 +57,33 @@
     <!-- ═══════════════════════════════════════════
          1. HERO
     ═══════════════════════════════════════════ -->
-    <section class="hero" id="home">
-      <div class="hero-bg">
-        <div class="hero-grid"></div>
-        <div class="hero-glow-tr"></div>
-        <div class="hero-glow-bl"></div>
-      </div>
-
-      <div class="container">
-        <div class="hero-inner">
-
-          <!-- Left: Text -->
-          <div class="hero-text">
-            <span class="hero-greeting">Hello, I'm</span>
-            <h1 class="hero-name">Vincent<br><span class="accent">Akajiaku.</span></h1>
-            <p class="hero-tagline">Web Developer &amp; Digital Growth Strategist</p>
-            <p class="hero-desc">
-              I help businesses grow online through custom websites, web apps,
-              content strategies, and automation that actually deliver results.
-            </p>
-            <div class="hero-buttons">
-              <a href="contact.html" class="btn btn-primary">Get In Touch &rarr;</a>
-              <a href="projects.html" class="btn btn-outline">View My Work</a>
-            </div>
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-label section-label">
+            <span class="available-dot"></span>
+            Available for work
           </div>
-
-          <!-- Right: Visual -->
-          <div class="hero-visual">
-            <div class="avatar-wrap">
-              <div class="avatar-ring-outer"></div>
-              <div class="avatar-ring-inner"></div>
-              <!-- Replace this div with <img> when you have a photo -->
-              <div class="avatar">
-                <span class="avatar-initials">VA</span>
-                <span class="avatar-sub">Web Dev</span>
-              </div>
-            </div>
-            <div class="status-pill">
-              <span class="status-dot"></span>
-              Available for projects
-            </div>
-            <div class="hero-stats">
-              <div class="hero-stat">
-                <span class="hero-stat-num">50+</span>
-                <span class="hero-stat-label">Projects</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-num">5+</span>
-                <span class="hero-stat-label">Yrs Exp.</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-num">30+</span>
-                <span class="hero-stat-label">Clients</span>
-              </div>
-            </div>
+          <h1 class="hero-name display">
+            <span class="hero-name-line" id="heroLine1">Vincent</span>
+            <span class="hero-name-line" id="heroLine2">Akajiaku<span class="hero-dot">.</span></span>
+          </h1>
+          <div class="hero-rule" id="heroRule"></div>
+          <p class="hero-sub" id="heroSub">
+            Web Developer &amp; Digital Growth Strategist
+          </p>
+          <div class="hero-cta" id="heroCta">
+            <a href="contact.html" class="btn btn-primary page-link">Get In Touch →</a>
+            <a href="projects.html" class="btn btn-outline page-link">View Projects</a>
           </div>
-
         </div>
+        <div class="hero-visual">
+          <canvas id="heroCanvas"></canvas>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator" id="heroScroll">
+        <span class="scroll-line"></span>
+        <span class="scroll-label">scroll</span>
       </div>
     </section>
 
