@@ -1444,42 +1444,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
    SERVICES PAGE
    ============================================================ */
 .services-page { padding: var(--sec-pad) 0; }
-.services-full-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
-.svc-full-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px 28px;
-  display: flex;
-  gap: 22px;
-  align-items: flex-start;
-  transition: all var(--transition);
-  position: relative; overflow: hidden;
-}
-.svc-full-card::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform var(--transition);
-}
-.svc-full-card:hover { border-color: var(--border-2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
-.svc-full-card:hover::before { transform: scaleY(1); }
-.svc-icon-box {
-  width: 54px; height: 54px;
-  border-radius: var(--radius);
-  background: var(--accent-glow);
-  border: 1px solid var(--accent-border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.55rem;
-  flex-shrink: 0;
-}
-.svc-full-content h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 10px; }
-.svc-full-content p  { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 18px; }
-
 /* ── Services Bento Grid ── */
 .svc-bento-grid {
   display: grid;
@@ -1497,7 +1461,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
   flex-direction: column;
   gap: var(--space-4);
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-  overflow: hidden;
 }
 
 .svc-bento-card:hover {
@@ -1556,17 +1519,21 @@ p  { color: var(--text-dim); line-height: 1.75; }
 
 .svc-bento-cta {
   opacity: 0;
-  transition: opacity 0.3s ease;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
   align-self: flex-start;
 }
 
 .svc-bento-card:hover .svc-bento-desc {
-  max-height: 160px;
+  max-height: 200px;
   opacity: 1;
 }
 
-.svc-bento-card:hover .svc-bento-cta {
+.svc-bento-card:hover .svc-bento-cta,
+.svc-bento-card:focus-within .svc-bento-cta {
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s 0s;
 }
 
 /* ============================================================
@@ -1750,7 +1717,6 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .bento-grid { grid-template-columns: 1fr; }
   .bento-wide { grid-column: span 1; }
   .bento-tall { grid-row: span 1; }
-  .services-full-grid   { grid-template-columns: 1fr; }
   .why-grid             { grid-template-columns: 1fr; }
   .project-row,
   .project-row:nth-child(even) {
@@ -1763,10 +1729,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .contact-inner        { grid-template-columns: 1fr; gap: 40px; }
   .form-row             { grid-template-columns: 1fr; }
   .contact-form-card    { padding: 24px; }
-  .svc-full-card        { flex-direction: column; gap: 14px; }
   .svc-bento-grid { grid-template-columns: 1fr; }
   .svc-bento-desc { max-height: none; opacity: 1; }
-  .svc-bento-cta { opacity: 1; }
+  .svc-bento-cta { opacity: 1; visibility: visible; }
   .about-preview-stats  { grid-template-columns: 1fr 1fr; }
   .about-stats          { grid-template-columns: repeat(3,1fr); }
   .scroll-top           { bottom: 20px; right: 20px; }
