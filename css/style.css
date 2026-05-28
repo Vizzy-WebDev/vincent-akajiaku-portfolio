@@ -553,7 +553,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   color: var(--text-dim);
   margin: 0;
-  opacity: 0;
 }
 
 .hero-cta {
@@ -561,7 +560,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
   align-items: center;
   gap: var(--space-4);
   margin-top: var(--space-4);
-  opacity: 0;
 }
 
 .hero-visual {
@@ -587,7 +585,6 @@ p  { color: var(--text-dim); line-height: 1.75; }
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  opacity: 0;
 }
 
 .scroll-line {
