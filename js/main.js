@@ -151,7 +151,7 @@ function initContactForm() {
     }
   });
 
-  form.querySelectorAll('.form-control').forEach(el => {
+  form.querySelectorAll('input, select, textarea').forEach(el => {
     el.addEventListener('input', () => {
       el.classList.remove('invalid');
       const err = document.getElementById(el.id + 'Error');
