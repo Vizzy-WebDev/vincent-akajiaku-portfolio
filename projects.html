@@ -3,262 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Vincent Akajiaku</title>
+  <title>Projects | Vincent Akajiaku</title>
   <meta name="description" content="Portfolio of web development projects by Vincent Akajiaku.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
-  <!-- Clash Display -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- GSAP + ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
-
-  <!-- Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uu0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkA==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo page-link">
-        Vincent Akajiaku<span class="nav-logo-dot">.</span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link page-link">Home</a>
-        <a href="about.html" class="nav-link page-link">About</a>
-        <a href="projects.html" class="nav-link page-link">Projects</a>
-        <a href="services.html" class="nav-link page-link">Services</a>
-        <a href="contact.html" class="nav-link page-link">Contact</a>
-      </div>
-      <div class="nav-right">
-        <span class="available-badge">
-          <span class="available-dot"></span>
-          Available for work
-        </span>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">Vincent <span class="text-gold">Akajiaku.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Hire Me</a>
+      <button class="nav-hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </nav>
 
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="navDrawer">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <i class="fas fa-times"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn-primary">Hire Me</a>
+  </div>
+
   <main>
 
-    <!-- PAGE HEADER -->
-    <section class="page-header">
-      <div class="page-header-bg"></div>
+    <!-- ═══════════════════════════════════════════
+         PAGE HEADER
+    ═══════════════════════════════════════════ -->
+    <header class="page-header">
       <div class="container">
-        <span class="section-label">Portfolio</span>
-        <h1>My <span class="accent">Work</span></h1>
-        <p>A collection of projects spanning web development, WordPress, and automation — built to solve real problems.</p>
+        <span class="label-mono">My Work</span>
+        <h1>My <span class="text-gold">Work</span></h1>
+        <p class="page-header-sub">A collection of projects across web development, automation, and digital services</p>
       </div>
-    </section>
+    </header>
 
-    <!-- PROJECTS GRID -->
-    <section class="projects-page section">
+    <!-- ═══════════════════════════════════════════
+         PROJECTS SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="section fade-in" id="projects-page">
       <div class="container">
 
         <!-- Filter Bar -->
-        <div class="filter-bar fade-in">
+        <div class="filter-bar">
           <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="web-dev">Web Dev</button>
-          <button class="filter-btn" data-filter="wordpress">WordPress</button>
-          <button class="filter-btn" data-filter="web-apps">Web Apps</button>
+          <button class="filter-btn" data-filter="custom-website">Custom Website Development</button>
+          <button class="filter-btn" data-filter="wordpress">WordPress Website Development</button>
+          <button class="filter-btn" data-filter="web-app">Web App Development with Third-Party Integrations</button>
+          <button class="filter-btn" data-filter="copywriting">Website Copywriting</button>
+          <button class="filter-btn" data-filter="slide-deck">Slide Deck and Presentation Design</button>
+          <button class="filter-btn" data-filter="resume">Resume and LinkedIn Optimization</button>
+          <button class="filter-btn" data-filter="chatbot">Chatbot Setup for Businesses</button>
+          <button class="filter-btn" data-filter="automation">Workflow Automation</button>
         </div>
 
-        <!-- Full-width alternating rows -->
-        <div class="projects-full-grid">
-
-          <article class="project-row fade-in" data-cat="web-dev">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">Web Dev</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">React</span>
-                <span class="project-tag">Node.js</span>
-                <span class="project-tag">MongoDB</span>
-                <span class="project-tag">Stripe</span>
-              </div>
-              <h3 class="project-row-title">E-Commerce Platform</h3>
-              <p class="project-row-desc">Full-stack e-commerce solution with product management, cart, payment processing, and an admin dashboard. Handles real-time inventory and automated order notifications.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row fade-in" data-cat="wordpress">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">WordPress</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">WordPress</span>
-                <span class="project-tag">Elementor</span>
-                <span class="project-tag">WooCommerce</span>
-              </div>
-              <h3 class="project-row-title">Corporate Business Site</h3>
-              <p class="project-row-desc">Multi-page WordPress site for a professional services firm with booking, blog, and portfolio sections. Custom theme with brand-matched typography and mobile-first layout.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row fade-in" data-cat="web-apps">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">Web App</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">React</span>
-                <span class="project-tag">REST API</span>
-                <span class="project-tag">PostgreSQL</span>
-              </div>
-              <h3 class="project-row-title">Client CRM Dashboard</h3>
-              <p class="project-row-desc">Custom CRM with client tracking, invoicing, pipeline management, and automated follow-up reminders. Role-based access and exportable reports.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row fade-in" data-cat="web-dev">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">Web Dev</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-              </div>
-              <h3 class="project-row-title">Restaurant Landing Page</h3>
-              <p class="project-row-desc">Modern, mobile-first landing page for a local restaurant with online reservation form and gallery. Achieved 98/100 Lighthouse score on performance and accessibility.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row fade-in" data-cat="web-apps">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">Automation</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">Node.js</span>
-                <span class="project-tag">Webhooks</span>
-                <span class="project-tag">Zapier API</span>
-              </div>
-              <h3 class="project-row-title">Workflow Automation System</h3>
-              <p class="project-row-desc">End-to-end automation for lead capture, qualification, CRM sync, and Slack/email notifications. Eliminated 10+ hours of manual work per week for the client.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row fade-in" data-cat="wordpress">
-            <div class="project-row-image img-placeholder">
-              <span class="project-row-tag">WordPress</span>
-            </div>
-            <div class="project-row-content">
-              <div class="project-tags">
-                <span class="project-tag">WordPress</span>
-                <span class="project-tag">Custom Theme</span>
-                <span class="project-tag">Calendly</span>
-              </div>
-              <h3 class="project-row-title">Personal Coaching Site</h3>
-              <p class="project-row-desc">Personal branding site for a life coach with course listings, testimonials, and booking integration. Built to convert visitors into discovery call bookings.</p>
-              <div class="project-row-links">
-                <a href="#" class="btn btn-primary btn-sm">Live Demo ↗</a>
-                <a href="#" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
+        <!-- Projects Grid (empty — no cards yet) -->
+        <div class="projects-grid" id="projectsGrid">
         </div>
+
+        <!-- Empty State -->
+        <div class="projects-empty" id="projectsEmpty">
+          <span class="label-mono">Coming Soon</span>
+          <p>Projects coming soon — check back shortly</p>
+        </div>
+
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="fade-in">
-          <span class="section-label">Hire Me</span>
-          <h2>Have a Project in <span class="accent">Mind?</span></h2>
-          <p>Let's discuss how I can help you build something remarkable.</p>
-          <a href="contact.html" class="btn btn-primary page-link">Start a Project &rarr;</a>
-        </div>
+    <!-- ═══════════════════════════════════════════
+         CTA SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="cta-section section fade-in">
+      <div class="cta-inner">
+        <span class="label-mono">Hire Me</span>
+        <h2>Have a Project <span class="text-gold">In Mind?</span></h2>
+        <p>Let's build something great together.</p>
+        <a href="contact.html" class="btn-primary">Hire Me <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand fade-in">
-          <div class="footer-logo">VA<span>.</span></div>
-          <p class="footer-tagline">Web Developer &amp; Digital Growth Strategist helping businesses thrive online.</p>
-          <p class="footer-copy">&copy; <span id="fyear"></span> Vincent Akajiaku.<br>All rights reserved.</p>
-        </div>
-        <div class="footer-links-grid">
-          <div class="footer-col fade-in">
-            <h3 class="footer-col-label">Pages</h3>
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="projects.html">Projects</a></li>
-              <li><a href="services.html">Services</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
-          </div>
-          <div class="footer-col fade-in">
-            <h3 class="footer-col-label">Services</h3>
-            <ul>
-              <li><a href="services.html">Custom Websites</a></li>
-              <li><a href="services.html">WordPress Dev</a></li>
-              <li><a href="services.html">Web Apps</a></li>
-              <li><a href="services.html">Copywriting</a></li>
-              <li><a href="services.html">Slide Decks</a></li>
-            </ul>
-          </div>
-          <div class="footer-col fade-in">
-            <h3 class="footer-col-label">Connect</h3>
-            <ul>
-              <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
-              <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
-              <li><a href="#"><i class="fab fa-x-twitter"></i> Twitter / X</a></li>
-              <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-              <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
-            </ul>
-          </div>
-        </div>
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner container">
+      <div class="footer-brand">Vincent <span class="text-gold">Akajiaku.</span></div>
+      <p class="footer-copy">&copy; 2026 Vincent Akajiaku. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Twitter</a>
       </div>
     </div>
   </footer>
 
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
-  <div class="page-transition-overlay" id="pageTransition"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <script src="js/main.js"></script>
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
