@@ -20,20 +20,26 @@ Second-portfolio/
 
 ## Design System (CSS custom properties in `css/style.css`)
 
+**Midnight/Gold theme** — deep navy backgrounds, warm gold accents.
+
 | Token | Value |
 |---|---|
-| `--bg` | `#07090e` |
-| `--bg-2` | `#0c1018` |
-| `--bg-card` | `#0f1520` |
-| `--accent` | `#00e5ff` (electric cyan) |
-| `--accent-2` | `#2979ff` |
-| `--text` | `#e2e8f0` |
-| `--text-dim` | `#94a3b8` |
-| `--text-muted` | `#4a5568` |
-| `--border` | `#1e293b` |
+| `--bg` | `#020617` |
+| `--bg-2` | `#0a0f1e` |
+| `--bg-card` | `rgba(255,255,255,0.03)` |
+| `--accent` | `#C5A059` (gold) |
+| `--accent-2` | `#F1D394` (light gold) |
+| `--accent-glow` | `rgba(197,160,89,0.15)` |
+| `--text` | `#ffffff` |
+| `--text-dim` | `#7c839b` |
+| `--text-muted` | `#45464d` |
+| `--border` | `rgba(255,255,255,0.08)` |
+| `--border-gold` | `rgba(197,160,89,0.12)` |
 | `--success` | `#00e676` |
 
-**Fonts (Google Fonts CDN):** Syne 800 (headings) + DM Sans (body)
+Type scale tokens: `--text-3xl` through `--text-xs` (fluid clamp values).
+
+**Fonts (Google Fonts CDN):** Space Grotesk 400–700 (`--font-display`) + Inter 300–600 (`--font-body`) + JetBrains Mono (`--font-mono`)
 **Icons:** Font Awesome 6.5.0 CDN
 
 ## Pages Summary

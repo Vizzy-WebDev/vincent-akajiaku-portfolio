@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uu0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -70,46 +70,60 @@
 
           <!-- LEFT: Contact Info Card -->
           <div class="contact-info-card glass-card">
-            <div>
+            <div class="contact-info-header">
               <h3>Get In Touch</h3>
-              <p>I'm currently open to freelance projects and full-time opportunities.</p>
+              <p>I'm currently open to freelance projects and full-time opportunities. Let's build something great together.</p>
             </div>
 
             <div class="contact-email-row">
               <i class="fas fa-envelope"></i>
               <a href="mailto:vizzyexchange4141@gmail.com">vizzyexchange4141@gmail.com</a>
+              <button class="copy-btn" id="copyEmail" aria-label="Copy email address" type="button">
+                <i class="fas fa-copy"></i>
+              </button>
+              <span class="copy-toast" id="copyToast">Copied!</span>
             </div>
 
-            <div class="availability-status">
-              <span class="status-dot"></span>
-              <span>Available for new projects</span>
+            <div class="availability-card">
+              <div class="availability-top">
+                <span class="status-dot"></span>
+                <span class="availability-label">Available for new projects</span>
+              </div>
+              <span class="response-time">Usually responds within 24 hours</span>
             </div>
 
             <div class="social-links">
-              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-              <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i><span>GitHub</span></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i><span>Twitter</span></a>
+              <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
             </div>
           </div>
 
           <!-- RIGHT: Contact Form Card -->
           <div class="contact-form-card glass-card">
             <form id="contactForm" novalidate>
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required>
+
+              <div class="field">
+                <span class="field-icon"><i class="fas fa-user"></i></span>
+                <input type="text" id="name" name="name" placeholder=" " required>
+                <label for="name">Your Name</label>
+                <span class="form-error" id="nameError"></span>
               </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+              <div class="field">
+                <span class="field-icon"><i class="fas fa-envelope"></i></span>
+                <input type="email" id="email" name="email" placeholder=" " required>
+                <label for="email">Email Address</label>
+                <span class="form-error" id="emailError"></span>
               </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
+
+              <div class="field field-select">
+                <span class="field-icon"><i class="fas fa-tag"></i></span>
                 <select id="subject" name="subject" required>
-                  <option value="" disabled selected>Select a service</option>
+                  <option value="" disabled selected></option>
                   <option value="Custom Website Development">Custom Website Development</option>
                   <option value="WordPress Website Development">WordPress Website Development</option>
                   <option value="Web App Development with Third-Party Integrations">Web App Development with Third-Party Integrations</option>
@@ -120,14 +134,23 @@
                   <option value="Workflow Automation">Workflow Automation</option>
                   <option value="Other">Other</option>
                 </select>
+                <label for="subject">Select a Service</label>
+                <span class="form-error" id="subjectError"></span>
               </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+
+              <div class="field field-textarea">
+                <span class="field-icon field-icon--top"><i class="fas fa-comment-dots"></i></span>
+                <textarea id="message" name="message" placeholder=" " maxlength="500" required></textarea>
+                <label for="message">Tell me about your project…</label>
+                <div class="char-counter"><span id="msgCount">0</span> / 500</div>
+                <span class="form-error" id="messageError"></span>
               </div>
+
               <button type="submit" class="btn-submit">
                 Send Message <i class="fas fa-paper-plane"></i>
+                <span class="btn-shimmer"></span>
               </button>
+
             </form>
 
             <div class="form-success" id="formSuccess">
@@ -147,13 +170,31 @@
        FOOTER
   ═══════════════════════════════════════════ -->
   <footer>
-    <div class="footer-inner container">
-      <div class="footer-brand">Vincent <span class="text-gold">Akajiaku.</span></div>
-      <p class="footer-copy">&copy; 2026 Vincent Akajiaku. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#">LinkedIn</a>
-        <a href="#">GitHub</a>
-        <a href="#">Twitter</a>
+    <div class="footer-glow-line"></div>
+    <div class="footer-grid">
+      <div class="footer-brand-col fade-in">
+        <div class="footer-brand">Vincent <span class="text-gold">Akajiaku.</span></div>
+        <p class="footer-tagline">Web Developer &amp; Digital Growth Strategist</p>
+        <p class="footer-copy">&copy; 2026 Vincent Akajiaku. All rights reserved.</p>
+      </div>
+      <div class="footer-nav-col fade-in">
+        <h3 class="footer-col-label">Navigate</h3>
+        <ul class="footer-col-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-connect-col fade-in">
+        <h3 class="footer-col-label">Connect</h3>
+        <ul class="footer-col-links">
+          <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+          <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+          <li><a href="#"><i class="fab fa-x-twitter"></i> Twitter / X</a></li>
+          <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+        </ul>
       </div>
     </div>
   </footer>

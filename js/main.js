@@ -160,6 +160,108 @@ function initContactForm() {
   });
 }
 
+/* ── Service Card 3D Tilt ── */
+function initServiceCardTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-10px) perspective(800px) rotateX(${(y * -8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ── Testimonials Scroll-Driven Stack ── */
+function initTestimonialsStack() {
+  const section = document.querySelector('.testimonials-scroll');
+  if (!section) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = Array.from(section.querySelectorAll('.tstack-card'));
+  const dots  = Array.from(section.querySelectorAll('.tstack-dot'));
+  if (cards.length < 3) return;
+
+  function smoothStep(t) { return t * t * (3 - 2 * t); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function scrollProg() {
+    const rect   = section.getBoundingClientRect();
+    const travel = section.offsetHeight - window.innerHeight;
+    return travel > 0 ? clamp(-rect.top / travel, 0, 1) : 0;
+  }
+
+  function render() {
+    const p  = scrollProg();
+    // card[2] (front, Marcus) exits during p 0.08→0.42
+    // card[1] (mid, Elena)   exits during p 0.58→0.92
+    const p1 = smoothStep(clamp((p - 0.08) / 0.34, 0, 1));
+    const p2 = smoothStep(clamp((p - 0.58) / 0.34, 0, 1));
+
+    // Front card (index 2 in DOM = Marcus Chen)
+    cards[2].style.top       = '0px';
+    cards[2].style.zIndex    = '3';
+    cards[2].style.filter    = 'brightness(1)';
+    cards[2].style.opacity   = String(1 - p1);
+    cards[2].style.transform = `translateY(${-150 * p1}%) rotate(${-7 * p1}deg)`;
+
+    // Middle card (index 1 = Elena Rodriguez): rises to front, then exits
+    cards[1].style.top       = `${12 * (1 - p1)}px`;
+    cards[1].style.zIndex    = p1 > 0.5 ? '3' : '2';
+    cards[1].style.filter    = p2 > 0 ? 'brightness(1)' : `brightness(${0.4 + 0.6 * p1})`;
+    cards[1].style.opacity   = String(1 - p2);
+    cards[1].style.transform = p2 > 0 ? `translateY(${-150 * p2}%) rotate(${-7 * p2}deg)` : '';
+
+    // Back card (index 0 = David Thompson): rises to mid then front, never exits
+    cards[0].style.top       = `${Math.max(0, 24 - 12 * p1 - 12 * p2)}px`;
+    cards[0].style.zIndex    = p2 > 0.5 ? '3' : '1';
+    cards[0].style.filter    = p2 > 0 ? `brightness(${0.4 + 0.6 * p2})` : `brightness(${0.2 + 0.2 * p1})`;
+    cards[0].style.opacity   = '1';
+    cards[0].style.transform = '';
+
+    // Active dot
+    const active = p1 > 0.5 ? (p2 > 0.5 ? 2 : 1) : 0;
+    dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+
+  window.addEventListener('scroll', render, { passive: true });
+  render();
+}
+
+/* ── Contact Enhancements (copy email + char counter + select float) ── */
+function initContactEnhancements() {
+  const copyBtn = document.getElementById('copyEmail');
+  const toast   = document.getElementById('copyToast');
+  if (copyBtn && toast) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('vizzyexchange4141@gmail.com');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  }
+
+  const msg   = document.getElementById('message');
+  const count = document.getElementById('msgCount');
+  if (msg && count) {
+    msg.addEventListener('input', () => { count.textContent = msg.value.length; });
+  }
+
+  const subject = document.getElementById('subject');
+  if (subject) {
+    const fieldWrapper = subject.closest('.field');
+    subject.addEventListener('change', () => {
+      fieldWrapper.classList.toggle('has-value', subject.value !== '');
+    });
+  }
+}
+
 /* ── Boot ── */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
@@ -168,4 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFadeIn();
   initProjectsFilter();
   initContactForm();
+  initServiceCardTilt();
+  initTestimonialsStack();
+  initContactEnhancements();
 });
