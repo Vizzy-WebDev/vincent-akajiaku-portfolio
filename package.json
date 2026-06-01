@@ -1,0 +1,20 @@
+{
+  "name": "vincent-akajiaku-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website with admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "browser-sync start --proxy localhost:3000 --files \"index.html,about.html,projects.html,services.html,contact.html,css/**,js/**,admin/**\" --port 3001 --no-open",
+    "test": "node validate.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}

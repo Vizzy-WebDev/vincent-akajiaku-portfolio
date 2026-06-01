@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Project — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <a href="../index.html">Vincent <span>Akajiaku.</span></a>
+        <div class="admin-sidebar-label">Admin Panel</div>
+      </div>
+      <ul class="admin-nav">
+        <li><a href="/admin/dashboard" class="admin-nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="/admin/add-project" class="admin-nav-link active"><i class="fas fa-plus-circle"></i> Add Project</a></li>
+        <li><a href="/admin/recycle-bin" class="admin-nav-link"><i class="fas fa-trash-alt"></i> Recycle Bin</a></li>
+      </ul>
+      <div class="admin-sidebar-footer">
+        <form method="POST" action="/admin/logout">
+          <button type="submit" class="admin-logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <span class="admin-topbar-title">Add New Project</span>
+        <a href="/admin/dashboard" class="admin-btn admin-btn-outline" style="font-size:0.8rem">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-card">
+          <div class="admin-form-wrap">
+            <form id="addForm" class="admin-form" novalidate>
+
+              <div class="admin-field">
+                <label class="admin-label" for="title">Title <span class="req">*</span></label>
+                <input class="admin-input" type="text" id="title" name="title"
+                  placeholder="e.g. Brand Website for Acme Co." required>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="description">Description <span class="req">*</span></label>
+                <textarea class="admin-textarea" id="description" name="description"
+                  placeholder="Brief description of the project and your role…" required maxlength="300"></textarea>
+                <div class="admin-char-counter"><span id="descCount">0</span> / 300</div>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="category">Service Category <span class="req">*</span></label>
+                <select class="admin-select" id="category" name="category" required>
+                  <option value="">— Select a category —</option>
+                  <option value="custom-website">Custom Website Development</option>
+                  <option value="wordpress">WordPress Website Development</option>
+                  <option value="web-app">Web App Development with Third-Party Integrations</option>
+                  <option value="copywriting">Website Copywriting</option>
+                  <option value="slide-deck">Slide Deck and Presentation Design</option>
+                  <option value="resume">Resume and LinkedIn Optimization</option>
+                  <option value="chatbot">Chatbot Setup for Businesses</option>
+                  <option value="automation">Workflow Automation</option>
+                </select>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="image">Project Image</label>
+                <input class="admin-input" type="file" id="image" name="image"
+                  accept="image/jpeg,image/png,image/webp">
+                <div id="fileSizeErr" class="admin-file-error">
+                  <i class="fas fa-exclamation-circle"></i> File too large — maximum 5 MB
+                </div>
+                <span class="admin-hint">JPEG, PNG, or WebP — max 5 MB. After selecting, drag the preview to set the focal point.</span>
+                <input type="hidden" id="imagePosition" name="imagePosition" value="50% 50%">
+                <div id="focalWrap" class="focal-picker-wrap"></div>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="link">Project URL <span style="color:var(--text-dim);font-weight:400">(optional)</span></label>
+                <input class="admin-input" type="url" id="link" name="link" placeholder="https://…">
+              </div>
+
+              <div id="formError" class="admin-error-msg" style="display:none">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="formErrorText">Please fill in all required fields.</span>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="admin-btn admin-btn-primary" id="submitBtn">
+                  <i class="fas fa-save"></i> Save Project
+                </button>
+                <a href="/admin/dashboard" class="admin-btn admin-btn-outline">Cancel</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    // ── Char counter ──────────────────────────────────────────────────────────
+    (function () {
+      var ta  = document.getElementById('description');
+      var ctr = document.getElementById('descCount');
+      function update() {
+        var n = ta.value.length;
+        ctr.textContent = n;
+        ctr.parentNode.className = 'admin-char-counter' + (n >= 300 ? ' over' : n >= 250 ? ' warn' : '');
+      }
+      ta.addEventListener('input', update);
+      update();
+    })();
+
+    // ── Focal point picker ────────────────────────────────────────────────────
+    (function () {
+      var posInput = document.getElementById('imagePosition');
+      var wrap     = document.getElementById('focalWrap');
+      var fileErr  = document.getElementById('fileSizeErr');
+      var dragging = false;
+
+      function setPos(picker, img, dot, e) {
+        var rect = picker.getBoundingClientRect();
+        var x = Math.round(Math.max(0, Math.min(100, (e.clientX - rect.left)  / rect.width  * 100)));
+        var y = Math.round(Math.max(0, Math.min(100, (e.clientY - rect.top)   / rect.height * 100)));
+        var val = x + '% ' + y + '%';
+        posInput.value            = val;
+        img.style.objectPosition  = val;
+        dot.style.left            = x + '%';
+        dot.style.top             = y + '%';
+      }
+
+      function render(src, posVal) {
+        posVal = posVal || '50% 50%';
+        var parts = posVal.split(' ');
+        wrap.replaceChildren();
+
+        var lbl = document.createElement('div');
+        lbl.className = 'focal-picker-label';
+        var lblIcon = document.createElement('i');
+        lblIcon.className = 'fas fa-crosshairs';
+        lbl.appendChild(lblIcon);
+        lbl.appendChild(document.createTextNode(' Drag to set focal point'));
+
+        var picker = document.createElement('div');
+        picker.className = 'focal-picker';
+
+        var img = document.createElement('img');
+        img.src = src; img.alt = 'Preview';
+        img.style.objectPosition = posVal;
+
+        var dot = document.createElement('div');
+        dot.className  = 'focal-dot';
+        dot.style.left = parseFloat(parts[0]) + '%';
+        dot.style.top  = parseFloat(parts[1]) + '%';
+
+        picker.appendChild(img);
+        picker.appendChild(dot);
+
+        var hint = document.createElement('div');
+        hint.className   = 'focal-picker-hint';
+        hint.textContent = 'Gold dot = crop centre. Drag to adjust what shows in the card.';
+
+        picker.addEventListener('mousedown', function (e) {
+          dragging = true; setPos(picker, img, dot, e); e.preventDefault();
+        });
+        document.addEventListener('mousemove', function (e) { if (dragging) setPos(picker, img, dot, e); });
+        document.addEventListener('mouseup',   function ()  { dragging = false; });
+        picker.addEventListener('touchstart',  function (e) { setPos(picker, img, dot, e.touches[0]); });
+        picker.addEventListener('touchmove',   function (e) { setPos(picker, img, dot, e.touches[0]); e.preventDefault(); }, { passive: false });
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(picker);
+        wrap.appendChild(hint);
+      }
+
+      document.getElementById('image').addEventListener('change', function () {
+        fileErr.style.display = 'none';
+        var file = this.files[0];
+        if (!file) { wrap.replaceChildren(); posInput.value = '50% 50%'; return; }
+        if (file.size > 5 * 1024 * 1024) {
+          fileErr.style.display = 'flex';
+          this.value = ''; wrap.replaceChildren(); return;
+        }
+        posInput.value = '50% 50%';
+        var fr = new FileReader();
+        fr.onload = function (e) { render(e.target.result, '50% 50%'); };
+        fr.readAsDataURL(file);
+      });
+    })();
+
+    document.getElementById('addForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const title       = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const category    = document.getElementById('category').value;
+      const errEl       = document.getElementById('formError');
+      const errText     = document.getElementById('formErrorText');
+
+      if (!title || !description || !category) {
+        errText.textContent = 'Title, description, and category are required.';
+        errEl.style.display = 'flex';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Saving…';
+
+      try {
+        const data = new FormData(this);
+        const res  = await fetch('/api/projects', { method: 'POST', body: data });
+        if (!res.ok) {
+          const json = await res.json().catch(() => ({}));
+          throw new Error(json.error || 'Save failed');
+        }
+        showToast('Project added successfully!');
+        setTimeout(function () { window.location.href = '/admin/dashboard'; }, 1000);
+      } catch (err) {
+        errText.textContent = err.message || 'Failed to save project.';
+        errEl.style.display = 'flex';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-save"></i> Save Project';
+      }
+    });
+  </script>
+
+</body>
+</html>

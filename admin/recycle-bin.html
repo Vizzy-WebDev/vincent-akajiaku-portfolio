@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recycle Bin — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <a href="../index.html">Vincent <span>Akajiaku.</span></a>
+        <div class="admin-sidebar-label">Admin Panel</div>
+      </div>
+      <ul class="admin-nav">
+        <li><a href="/admin/dashboard" class="admin-nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="/admin/add-project" class="admin-nav-link"><i class="fas fa-plus-circle"></i> Add Project</a></li>
+        <li><a href="/admin/recycle-bin" class="admin-nav-link active"><i class="fas fa-trash-alt"></i> Recycle Bin</a></li>
+      </ul>
+      <div class="admin-sidebar-footer">
+        <form method="POST" action="/admin/logout">
+          <button type="submit" class="admin-logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <span class="admin-topbar-title">Recycle Bin</span>
+        <span class="admin-topbar-meta" id="topbarMeta">—</span>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-actions-bar">
+          <h2>Deleted Projects <span class="admin-count-badge" id="countBadge">0</span></h2>
+          <a href="/admin/dashboard" class="admin-btn admin-btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+          </a>
+        </div>
+
+        <div class="admin-card">
+          <div id="tableLoading" class="admin-empty">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            <p>Loading…</p>
+          </div>
+          <div id="tableEmpty" class="admin-empty" style="display:none">
+            <i class="fas fa-check-circle" style="color:var(--success)"></i>
+            <h3>Recycle bin is empty</h3>
+            <p>Deleted projects will appear here.</p>
+          </div>
+          <div class="admin-table-wrap" id="tableWrap" style="display:none">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Deleted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    function buildRow(project) {
+      const tr = document.createElement('tr');
+
+      // Thumbnail
+      const tdImg = document.createElement('td');
+      if (project.image) {
+        const img = document.createElement('img');
+        img.className = 'admin-thumb';
+        img.src = project.image;
+        img.alt = project.title;
+        img.loading = 'lazy';
+        tdImg.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'admin-thumb-placeholder';
+        ph.innerHTML = '<i class="fas fa-image"></i>';
+        tdImg.appendChild(ph);
+      }
+
+      // Title
+      const tdTitle = document.createElement('td');
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'admin-proj-title';
+      titleDiv.textContent = project.title;
+      tdTitle.appendChild(titleDiv);
+
+      // Category badge
+      const tdCat = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'admin-cat-badge';
+      badge.textContent = project.categoryLabel || project.category;
+      tdCat.appendChild(badge);
+
+      // Deleted date
+      const tdDate = document.createElement('td');
+      const deletedBadge = document.createElement('span');
+      deletedBadge.className = 'admin-deleted-badge';
+      deletedBadge.textContent = formatDate(project.deletedAt);
+      tdDate.appendChild(deletedBadge);
+
+      // Actions
+      const tdActions = document.createElement('td');
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'admin-action-cell';
+
+      const restoreBtn = document.createElement('button');
+      restoreBtn.className = 'admin-btn admin-btn-restore';
+      restoreBtn.innerHTML = '<i class="fas fa-undo"></i> Restore';
+      restoreBtn.addEventListener('click', function () {
+        showConfirmDialog(
+          'Restore Project',
+          'Move "' + project.title + '" back to live projects?',
+          function () { restoreProject(project.id); },
+          'Restore',
+          false
+        );
+      });
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'admin-btn admin-btn-danger';
+      deleteBtn.innerHTML = '<i class="fas fa-times"></i> Delete Permanently';
+      deleteBtn.addEventListener('click', function () {
+        showConfirmDialog(
+          'Permanently Delete',
+          'Permanently delete "' + project.title + '"? This cannot be undone.',
+          function () { permanentDelete(project.id); },
+          'Delete Permanently',
+          true
+        );
+      });
+
+      actionsDiv.appendChild(restoreBtn);
+      actionsDiv.appendChild(deleteBtn);
+      tdActions.appendChild(actionsDiv);
+
+      tr.appendChild(tdImg);
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdCat);
+      tr.appendChild(tdDate);
+      tr.appendChild(tdActions);
+      return tr;
+    }
+
+    async function loadBin() {
+      try {
+        const res = await fetch('/api/recycle-bin');
+        if (!res.ok) throw new Error();
+        const projects = await res.json();
+
+        document.getElementById('tableLoading').style.display = 'none';
+        document.getElementById('countBadge').textContent = projects.length;
+        document.getElementById('topbarMeta').textContent =
+          projects.length + ' item' + (projects.length !== 1 ? 's' : '');
+
+        if (!projects.length) {
+          document.getElementById('tableEmpty').style.display = 'block';
+          return;
+        }
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        projects.forEach(function (p) { tbody.appendChild(buildRow(p)); });
+        document.getElementById('tableWrap').style.display = 'block';
+      } catch {
+        const loading = document.getElementById('tableLoading');
+        loading.querySelector('i').className = 'fas fa-exclamation-triangle';
+        loading.querySelector('p').textContent = 'Failed to load recycle bin.';
+      }
+    }
+
+    async function restoreProject(id) {
+      try {
+        const res = await fetch('/api/recycle-bin/' + id + '/restore', { method: 'POST' });
+        if (!res.ok) throw new Error();
+        showToast('Project restored to dashboard');
+        loadBin();
+      } catch {
+        showToast('Failed to restore project', 'error');
+      }
+    }
+
+    async function permanentDelete(id) {
+      try {
+        const res = await fetch('/api/recycle-bin/' + id, { method: 'DELETE' });
+        if (!res.ok) throw new Error();
+        showToast('Project permanently deleted');
+        loadBin();
+      } catch {
+        showToast('Failed to delete project', 'error');
+      }
+    }
+
+    loadBin();
+  </script>
+
+</body>
+</html>

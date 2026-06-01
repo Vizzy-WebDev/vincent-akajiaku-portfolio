@@ -80,12 +80,11 @@
           <button class="filter-btn" data-filter="automation">Workflow Automation</button>
         </div>
 
-        <!-- Projects Grid (empty — no cards yet) -->
-        <div class="projects-grid" id="projectsGrid">
-        </div>
+        <!-- Projects Grid (populated dynamically by projects-loader.js) -->
+        <div class="projects-grid" id="projectsGrid"></div>
 
-        <!-- Empty State -->
-        <div class="projects-empty" id="projectsEmpty">
+        <!-- Empty State (shown when no projects exist) -->
+        <div class="projects-empty" id="projectsEmpty" style="display:none">
           <span class="label-mono">Coming Soon</span>
           <p>Projects coming soon — check back shortly</p>
         </div>
@@ -144,5 +143,6 @@
     <i class="fas fa-chevron-up"></i>
   </button>
   <script src="js/main.js" defer></script>
+  <script src="js/projects-loader.js" defer></script>
 </body>
 </html>

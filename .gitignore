@@ -3,3 +3,7 @@
 .remember/
 Reference/
 docs/superpowers/
+.env
+node_modules/
+uploads/
+data/*.json

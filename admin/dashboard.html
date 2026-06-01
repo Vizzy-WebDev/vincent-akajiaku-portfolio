@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <a href="../index.html">Vincent <span>Akajiaku.</span></a>
+        <div class="admin-sidebar-label">Admin Panel</div>
+      </div>
+      <ul class="admin-nav">
+        <li><a href="/admin/dashboard" class="admin-nav-link active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="/admin/add-project" class="admin-nav-link"><i class="fas fa-plus-circle"></i> Add Project</a></li>
+        <li><a href="/admin/recycle-bin" class="admin-nav-link"><i class="fas fa-trash-alt"></i> Recycle Bin</a></li>
+      </ul>
+      <div class="admin-sidebar-footer">
+        <form method="POST" action="/admin/logout">
+          <button type="submit" class="admin-logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <span class="admin-topbar-title">Dashboard</span>
+        <span class="admin-topbar-meta" id="topbarMeta">—</span>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-actions-bar">
+          <h2>Live Projects <span class="admin-count-badge" id="countBadge">0</span></h2>
+          <div class="admin-actions-group">
+            <select id="catFilter" class="admin-select" style="min-width:220px">
+              <option value="all">All Services</option>
+              <option value="custom-website">Custom Website Development</option>
+              <option value="wordpress">WordPress Website Development</option>
+              <option value="web-app">Web App Development</option>
+              <option value="copywriting">Website Copywriting</option>
+              <option value="slide-deck">Slide Deck & Presentation Design</option>
+              <option value="resume">Resume & LinkedIn Optimization</option>
+              <option value="chatbot">Chatbot Setup for Businesses</option>
+              <option value="automation">Workflow Automation</option>
+            </select>
+            <a href="/admin/add-project" class="admin-btn admin-btn-primary">
+              <i class="fas fa-plus"></i> Add New Project
+            </a>
+            <a href="/admin/recycle-bin" class="admin-btn admin-btn-outline">
+              <i class="fas fa-trash-alt"></i> Recycle Bin
+            </a>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div id="tableLoading" class="admin-empty">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            <p>Loading projects…</p>
+          </div>
+          <div id="tableEmpty" class="admin-empty" style="display:none">
+            <i class="fas fa-folder-open"></i>
+            <h3>No projects yet</h3>
+            <p>Click "Add New Project" to get started.</p>
+          </div>
+          <div class="admin-table-wrap" id="tableWrap" style="display:none">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Added</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    function applyFilter() {
+      const cat = document.getElementById('catFilter').value;
+      document.querySelectorAll('#tableBody tr').forEach(function (row) {
+        row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    function buildRow(project) {
+      const tr = document.createElement('tr');
+      tr.dataset.cat = project.category;
+
+      // Thumbnail
+      const tdImg = document.createElement('td');
+      if (project.image) {
+        const img = document.createElement('img');
+        img.className = 'admin-thumb';
+        img.src = project.image;
+        img.alt = project.title;
+        img.loading = 'lazy';
+        tdImg.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'admin-thumb-placeholder';
+        ph.innerHTML = '<i class="fas fa-image"></i>';
+        tdImg.appendChild(ph);
+      }
+
+      // Title + description
+      const tdTitle = document.createElement('td');
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'admin-proj-title';
+      titleDiv.textContent = project.title;
+      const descDiv = document.createElement('div');
+      descDiv.className = 'admin-proj-desc';
+      descDiv.textContent = project.description;
+      tdTitle.appendChild(titleDiv);
+      tdTitle.appendChild(descDiv);
+
+      // Category badge
+      const tdCat = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'admin-cat-badge';
+      badge.textContent = project.categoryLabel || project.category;
+      tdCat.appendChild(badge);
+
+      // Date
+      const tdDate = document.createElement('td');
+      tdDate.style.cssText = 'color:var(--text-dim);font-size:0.8rem';
+      tdDate.textContent = formatDate(project.createdAt);
+
+      // Actions
+      const tdActions = document.createElement('td');
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'admin-action-cell';
+
+      const editLink = document.createElement('a');
+      editLink.className = 'admin-btn admin-btn-outline';
+      editLink.href = '/admin/edit-project/' + project.id;
+      editLink.innerHTML = '<i class="fas fa-edit"></i> Edit';
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'admin-btn admin-btn-danger';
+      deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+      deleteBtn.addEventListener('click', function () {
+        showConfirmDialog(
+          'Delete Project',
+          'Move "' + project.title + '" to the recycle bin?',
+          function () { deleteProject(project.id); },
+          'Move to Bin',
+          true
+        );
+      });
+
+      actionsDiv.appendChild(editLink);
+      actionsDiv.appendChild(deleteBtn);
+      tdActions.appendChild(actionsDiv);
+
+      tr.appendChild(tdImg);
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdCat);
+      tr.appendChild(tdDate);
+      tr.appendChild(tdActions);
+      return tr;
+    }
+
+    async function loadProjects() {
+      try {
+        const res = await fetch('/api/projects');
+        if (!res.ok) throw new Error();
+        const projects = await res.json();
+
+        document.getElementById('tableLoading').style.display = 'none';
+        document.getElementById('countBadge').textContent = projects.length;
+        document.getElementById('topbarMeta').textContent =
+          projects.length + ' project' + (projects.length !== 1 ? 's' : '') + ' live';
+
+        if (!projects.length) {
+          document.getElementById('tableEmpty').style.display = 'block';
+          return;
+        }
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        projects.forEach(function (p) { tbody.appendChild(buildRow(p)); });
+        document.getElementById('tableWrap').style.display = 'block';
+        applyFilter();
+      } catch {
+        const loading = document.getElementById('tableLoading');
+        loading.querySelector('i').className = 'fas fa-exclamation-triangle';
+        loading.querySelector('p').textContent = 'Failed to load projects.';
+      }
+    }
+
+    async function deleteProject(id) {
+      try {
+        const res = await fetch('/api/projects/' + id, { method: 'DELETE' });
+        if (!res.ok) throw new Error();
+        showToast('Project moved to recycle bin');
+        loadProjects();
+      } catch {
+        showToast('Failed to delete project', 'error');
+      }
+    }
+
+    document.getElementById('catFilter').addEventListener('change', applyFilter);
+
+    loadProjects();
+  </script>
+
+</body>
+</html>

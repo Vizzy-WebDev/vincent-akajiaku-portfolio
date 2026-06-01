@@ -91,18 +91,23 @@ function initFadeIn() {
 
 /* ── Projects Filter ── */
 function initProjectsFilter() {
-  const btns  = document.querySelectorAll('[data-filter]');
-  const cards = document.querySelectorAll('[data-cat]');
+  const btns = document.querySelectorAll('[data-filter]');
   if (!btns.length) return;
 
+  // Remove any previously attached listeners by replacing buttons with clones
   btns.forEach(btn => {
+    const clone = btn.cloneNode(true);
+    btn.parentNode.replaceChild(clone, btn);
+  });
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const cat = btn.dataset.filter;
-      cards.forEach(card => {
-        const show = cat === 'all' || card.dataset.cat === cat;
-        card.classList.toggle('hidden', !show);
+      // Re-query cards at click time so dynamically added cards are included
+      document.querySelectorAll('[data-cat]').forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
       });
     });
   });
@@ -165,7 +170,7 @@ function initServiceCardTilt() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.matchMedia('(hover: none)').matches) return;
 
-  document.querySelectorAll('.service-card').forEach(card => {
+  document.querySelectorAll('.service-card, .service-detail-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -241,7 +246,7 @@ function initContactEnhancements() {
   const toast   = document.getElementById('copyToast');
   if (copyBtn && toast) {
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('vizzyexchange4141@gmail.com');
+      navigator.clipboard.writeText('vizzyexchange4141@gmail.com').catch(() => {});
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2000);
     });
@@ -256,9 +261,11 @@ function initContactEnhancements() {
   const subject = document.getElementById('subject');
   if (subject) {
     const fieldWrapper = subject.closest('.field');
-    subject.addEventListener('change', () => {
-      fieldWrapper.classList.toggle('has-value', subject.value !== '');
-    });
+    if (fieldWrapper) {
+      subject.addEventListener('change', () => {
+        fieldWrapper.classList.toggle('has-value', subject.value !== '');
+      });
+    }
   }
 }
 
