@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Vincent Akajiaku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-login-wrap">
+    <div class="admin-login-card">
+
+      <div class="admin-login-logo">
+        <a href="../index.html">Vincent <span>Akajiaku.</span></a>
+        <span class="admin-login-subtitle">Admin Panel</span>
+      </div>
+
+      <div class="admin-error-msg" id="loginError" style="display:none">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Invalid credentials — please try again.</span>
+      </div>
+
+      <form class="admin-login-form" method="POST" action="/admin/login" autocomplete="on">
+        <div class="admin-field">
+          <label class="admin-label" for="username">Username</label>
+          <input class="admin-input" type="text" id="username" name="username"
+            autocomplete="username" required autofocus spellcheck="false">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="password">Password</label>
+          <input class="admin-input" type="password" id="password" name="password"
+            autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="admin-btn admin-btn-primary admin-login-submit">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('error') === '1') {
+      document.getElementById('loginError').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>

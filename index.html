@@ -52,11 +52,15 @@
        1. HERO
   ═══════════════════════════════════════════ -->
   <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-radial"></div>
+
     <div class="hero-inner">
-      <div class="availability-badge fade-in">
+      <a href="#about" class="availability-badge fade-in">
         <span class="badge-dot"></span>
         Available for New Projects
-      </div>
+        <i class="fas fa-chevron-right badge-chevron"></i>
+      </a>
       <h1 class="fade-in">I'm <span class="text-gold">Vincent Akajiaku</span></h1>
       <p class="hero-tagline fade-in">I build websites, web apps, and automated digital systems that help businesses grow online.</p>
       <div class="hero-ctas fade-in">
@@ -64,6 +68,8 @@
         <a href="projects.html" class="btn-outline">See My Work</a>
       </div>
     </div>
+
+    <div class="hero-bottom-fade"></div>
   </section>
 
   <!-- ═══════════════════════════════════════════
@@ -118,7 +124,7 @@
       <div class="about-teaser-grid">
         <div class="about-image-wrap">
           <div class="about-img-placeholder">
-            <!-- Profile photo placeholder -->
+            <img src="assets/images/vincent.jpg" alt="Vincent Akajiaku">
           </div>
           <div class="about-badge glass-card">
             <p>50+</p>
@@ -260,7 +266,10 @@
         </div>
         <a href="projects.html" class="projects-all-link">View All Projects <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div class="projects-empty">
+      <!-- Preview grid (populated dynamically by projects-loader.js) -->
+      <div class="projects-grid" id="projectsPreviewGrid" style="margin-top:2rem"></div>
+      <!-- Shown when no projects exist yet -->
+      <div class="projects-empty" id="projectsPreviewEmpty">
         <span class="label-mono">Coming Soon</span>
         <p>Projects coming soon — check back shortly</p>
       </div>
@@ -415,5 +424,6 @@
     <i class="fas fa-chevron-up"></i>
   </button>
   <script src="js/main.js" defer></script>
+  <script src="js/projects-loader.js" defer></script>
 </body>
 </html>
