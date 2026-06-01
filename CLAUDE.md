@@ -39,6 +39,7 @@ Second-portfolio/
 │   └── db.js               ← Read/write helpers for projects.json and recycle-bin.json
 ├── uploads/                ← Project images (served at /uploads/:filename)
 ├── server.js               ← Express server (auth, API routes, static serving)
+├── validate.js             ← Pre-merge validation script (run via npm test)
 ├── package.json
 ├── .env                    ← ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET (never commit)
 ├── .env.example            ← Safe template to commit
@@ -200,6 +201,23 @@ Used in `data-cat`, API payloads, and admin dropdowns — must stay in sync acro
 - `data/` directory is blocked from direct HTTP access (`403`)
 - `.env` files blocked via middleware
 - All admin HTML generation uses DOM API methods (no `innerHTML` with user data) to prevent XSS
+
+## Development Workflow
+
+Before merging any feature branch into `main`:
+
+1. Create a branch from `main` with a descriptive name (e.g. `feat/...`, `fix/...`, `chore/...`)
+2. Commit changes with a detailed message
+3. Run `npm test` — must pass all 21 checks before proceeding
+4. Scan the diff for secrets: `.env` must never appear in git history (`git log --all -- .env` should return nothing)
+5. Push the branch, then merge into `main` with `--no-ff`, then push `main`
+
+**`npm test` (`node validate.js`) checks:**
+- All required HTML, CSS, JS, and admin files exist
+- JS files pass `node --check` syntax validation
+- `.env` is confirmed not tracked by git
+
+Do not merge if `npm test` exits non-zero.
 
 ## Contact Email
 `vizzyexchange4141@gmail.com` — hardcoded in contact.html line 71
